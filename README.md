@@ -52,6 +52,7 @@ English | [简体中文](./README.zh-cn.md)
 - [小报童优惠与排行榜](https://youhui.xiaobaoto.com/)
 - [热干面拌 10 号土豆泥](https://memo.moran.im/)
 - [万事屋工程部](https://t.wanshiwu.fyi/)
+- [折腾啥 @xream](https://telegram.zhetengsha.eu.org)
 
 ### Platform
 
@@ -71,6 +72,9 @@ For detailed tutorials, see [Deploy your Astro site](https://docs.astro.build/en
 - Optional theme: [Sepia](https://github.com/Planetable/SiteTemplateSepia)
 - Optional theme inspiration: [Terminal](https://github.com/panr/hugo-theme-terminal)
 - Optional theme inspiration: [Aria](https://github.com/miantiao-me/astro-aria)
+- Optional theme visual inspiration: [Hacker News](https://news.ycombinator.com/) by Y Combinator, independently implemented with no official affiliation
+- Optional theme visual inspiration: [Telegram public channel previews](https://t.me/s/), independently implemented with no official affiliation with Telegram Messenger Inc.
+- Optional theme visual inspiration: [Zed's Agentic Engineering page](https://zed.dev/agentic-engineering), independently implemented with no official affiliation with Zed Industries, Inc.
 
 ## 🏗️ Deployment
 
@@ -84,12 +88,14 @@ For detailed tutorials, see [Deploy your Astro site](https://docs.astro.build/en
 ### Serverless
 
 1. [Fork](https://github.com/miantiao-me/BroadcastChannel/fork) this project to your GitHub
-2. Create a project on Cloudflare Workers/Netlify/Vercel
+2. Create a project on Cloudflare Workers/Netlify/Vercel/EdgeOne
 3. Select the `BroadcastChannel` project and the `Astro` framework
 4. Configure the environment variable `CHANNEL` with your channel name. This is the minimal configuration; see [Configuration](#configuration) for more
 5. Save and deploy
 6. Bind a domain (optional)
 7. Update code, refer to the official GitHub documentation [Syncing a fork branch from the web UI](https://docs.github.com/pull-requests/collaborating-with-pull-requests/working-with-forks/syncing-a-fork#syncing-a-fork-branch-from-the-web-ui)
+
+EdgeOne is supported and detected automatically through std-env's `edgeone_pages` provider or the platform-provided `EDGEONE_PROJECT_ID`/`EO_MAKERS` variables. Set `SERVER_ADAPTER` only when you need to override automatic adapter detection.
 
 Cloudflare Workers minimal commands:
 
@@ -162,6 +168,10 @@ GOOGLE_SEARCH_SITE=memo.miantiao.me
 ## Advanced (usually leave as-is)
 TELEGRAM_HOST=telegram.dog
 STATIC_PROXY=
+# Override automatic adapter detection when needed.
+SERVER_ADAPTER=
+# Append hostname-only proxy targets to the defaults, separated by commas (no protocol, port, or path).
+TARGET_WHITELIST=a.com,b.com
 ```
 
 ## 🎨 Themes
@@ -176,12 +186,15 @@ Base is always loaded. Leave `HEADER_INJECT` empty to use Base, or load **exactl
 | Terminal Green   | `/themes/terminal-green.css`   |
 | Terminal Cyan    | `/themes/terminal-cyan.css`    |
 | Terminal Magenta | `/themes/terminal-magenta.css` |
+| HN News          | `/themes/hn-news.css`          |
+| TG Channel       | `/themes/tg-channel.css`       |
+| ZAE              | `/themes/zae.css`              |
 
 ```env
 HEADER_INJECT='<link rel="stylesheet" href="/themes/aria.css">'
 ```
 
-Do not load `/themes/terminal-base.css` directly; there is no `/themes/terminal.css`.
+HN News, TG Channel, and ZAE are fixed-light themes. Do not load `/themes/terminal-base.css` directly; there is no `/themes/terminal.css`.
 
 Full configuration, light/dark behavior, platform dashboard values, custom CSS, and security notes: **[THEMES.md](./THEMES.md)**. Theme credits: **[NOTICE.md](./NOTICE.md)**.
 
@@ -197,5 +210,5 @@ Full configuration, light/dark behavior, platform dashboard values, custom CSS, 
 ## ☕ Sponsor
 
 1. [Follow me on Telegram](https://t.me/miantiao_me)
-2. [Follow me on 𝕏](https://404.li/kai)
+2. [Follow me on 𝕏](https://404.li/x)
 3. [Sponsor me on GitHub](https://github.com/sponsors/miantiao-me)
